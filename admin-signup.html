@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Admin Sign Up - BLACK PAWA</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+  <main class="wrap admin-wrap">
+    <a class="text-link" href="/">&#8592; Back to BLACK PAWA</a>
+    <h1>Set up the admin account</h1>
+    <p class="lede">Create the one admin account used to manage shows.</p>
+
+    <form class="panel admin-panel" id="admin-signup-form">
+      <div class="field">
+        <label for="setup-password">Setup password from the server prompt *</label>
+        <input id="setup-password" name="setupPassword" type="password" autocomplete="current-password" required>
+      </div>
+      <div class="field">
+        <label for="admin-email">Admin email *</label>
+        <input id="admin-email" name="email" type="email" maxlength="254" autocomplete="email" required>
+      </div>
+      <div class="field">
+        <label for="admin-password">New admin password *</label>
+        <input id="admin-password" name="password" type="password" minlength="12" maxlength="128" autocomplete="new-password" required>
+      </div>
+      <div class="field">
+        <label for="confirm-password">Confirm new admin password *</label>
+        <input id="confirm-password" name="confirmPassword" type="password" minlength="12" maxlength="128" autocomplete="new-password" required>
+      </div>
+      <p class="small">The setup password is the password entered when starting the local site. The initial account can only be created once.</p>
+      <button class="btn btn-gold btn-lg" type="submit">Create admin account</button>
+    </form>
+    <p class="msg" id="signup-note" role="status"></p>
+    <p class="small"><a href="/login.html">Already set up? Sign in</a></p>
+  </main>
+  <script src="admin-signup.js"></script>
+</body>
+</html>

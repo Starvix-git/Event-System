@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Manage Shows - BLACK PAWA</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="wrap admin-wrap">
+    <div class="admin-top">
+      <a class="text-link" href="/">&#8592; Back to BLACK PAWA</a>
+      <div class="admin-top-actions">
+        <a class="text-link" href="/admin-signup.html">Admin sign up</a>
+        <button class="ctl" id="logout-btn" type="button">Sign out</button>
+      </div>
+    </div>
+    <h1>Manage shows</h1>
+    <p class="lede">Add a show to the local BLACKPAWA3 database.</p>
+    <p class="small">This page is for local administration on this computer.</p>
+
+    <!-- SHOW FORM WIZARD START: four-step show creation form. -->
+    <form class="panel admin-panel" id="event-form" novalidate>
+      <!-- Shows the current step and overall progress through the form. -->
+      <div class="wizard-header">
+        <span class="wizard-count" id="wizard-count" aria-live="polite"></span>
+        <div class="wizard-progress" id="wizard-progress" role="progressbar"
+         aria-label="Show form progress" aria-valuemin="1"
+          aria-valuemax="4" aria-valuenow="1">
+          <span class="wizard-progress-fill" id="wizard-progress-fill"></span>
+        </div>
+      </div>
+
+      <!-- Step 1: collect the show name and type. -->
+      <section class="wizard-step" aria-labelledby="step-one-title">
+        <h2 id="step-one-title">Show details</h2>
+        <div class="field">
+          <label for="event-title">Show name *</label>
+          <input id="event-title" name="title" type="text" maxlength="150" required>
+        </div>
+        <div class="field">
+          <label for="event-type">Show type *</label>
+          <select id="event-type" name="eventType" required>
+            <option value="">Choose a type</option>
+            <option value="Concert">Concert</option>
+            <option value="Festival">Festival</option>
+            <option value="Club Night">Club Night</option>
+          </select>
+        </div>
+      </section>
+
+      <!-- Step 2: collect the show dates. -->
+      <section class="wizard-step" aria-labelledby="step-two-title" hidden>
+        <h2 id="step-two-title">Show dates</h2>
+        <div class="field">
+          <label for="event-date">Start date *</label>
+          <input id="event-date" name="eventDate" type="date" required>
+        </div>
+        <div class="field">
+          <label for="event-end-date">End date (optional)</label>
+          <input id="event-end-date" name="endDate" type="date">
+        </div>
+      </section>
+
+      <!-- Step 3: collect the venue name and its place or city. -->
+      <section class="wizard-step" aria-labelledby="step-three-title" hidden>
+        <h2 id="step-three-title">Venue and place</h2>
+        <div class="field">
+          <label for="event-venue">Venue *</label>
+          <input id="event-venue" name="venue" type="text" maxlength="150" required>
+        </div>
+        <div class="field">
+          <label for="event-city">Place / city *</label>
+          <input id="event-city" name="city" type="text" maxlength="100" required>
+        </div>
+      </section>
+
+      <!-- Step 4: collect ticket pricing and optional image or flyer uploads. -->
+      <section class="wizard-step" aria-labelledby="step-four-title" hidden>
+        <h2 id="step-four-title">Ticket and media</h2>
+        <div class="field">
+          <label for="event-price">Ticket price (UGX) *</label>
+          <input id="event-price" name="priceUGX" type="number" min="0" step="0.01" required>
+        </div>
+        <div class="field">
+          <label for="event-photo">Event photos (up to 10, optional)</label>
+          <input id="event-photo" name="photos" type="file" accept=".jpg,.jpeg,.png,.webp,image/jpeg,image/png,image/webp" multiple>
+        </div>
+        <div class="field">
+          <label for="event-flyer">Flyers (up to 10, optional)</label>
+          <input id="event-flyer" name="flyers" type="file" accept=".jpg,.jpeg,.png,.webp,.pdf,image/jpeg,image/png,image/webp,application/pdf" multiple>
+        </div>
+        <p class="small">Choose up to 10 photos and 10 flyers. Each file must be 10 MB or smaller. Photos: JPG, PNG, or WebP. Flyers: PDF or image.</p>
+      </section>
+
+      <!-- Previous and Next move between steps; Save show submits the completed form. -->
+      <div class="wizard-actions">
+        <button class="ctl" id="wizard-previous" type="button">Previous</button>
+        <button class="btn btn-gold btn-lg" id="wizard-next" type="button">Next</button>
+        <button class="btn btn-gold btn-lg" id="event-submit" type="submit" hidden>Save show</button>
+      </div>
+      <p class="msg" id="event-form-note" role="status"></p>
+    </form>
+    <!-- SHOW FORM WIZARD END. -->
+  </main>
+  <script src="admin.js"></script>
+</body>
+</html>

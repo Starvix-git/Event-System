@@ -1,0 +1,1165 @@
+/* Brand palette and global design tokens.
+   These variables define the site's visual identity and keep the palette consistent across components.
+*/
+:root {
+  box-sizing: border-box;
+  padding-top: env(safe-area-inset-top, 0px);
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+  --bg: #0b0b0a;
+  --surface: #141413;
+  --surface-2: #1c1c1a;
+  --line: #262624;
+  --fg: #f4f2ec;
+  --muted: #9b988f;
+  --gold: #8a6927;
+  --on-gold: #1d170d;
+  --gold-text: #b98d3d;
+  --ph-a: #3a2a1c;
+  --ph-b: #121110;
+  --font-display: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-body: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  color-scheme: dark;
+}
+
+/* Adapt the palette to the visitor's light-mode preference. */
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme="dark"]) {
+    --bg: #faf8f3;
+    --surface: #ffffff;
+    --surface-2: #f1eee6;
+    --line: #e2ded2;
+    --fg: #17160f;
+    --muted: #6a675d;
+    --gold-text: #8a6927;
+    --ph-a: #e6d3b6;
+    --ph-b: #f5efe3;
+    color-scheme: light;
+  }
+}
+
+:root[data-theme="light"] {
+  --bg: #faf8f3;
+  --surface: #ffffff;
+  --surface-2: #f1eee6;
+  --line: #e2ded2;
+  --fg: #17160f;
+  --muted: #6a675d;
+  --gold-text: #8a6927;
+  --ph-a: #e6d3b6;
+  --ph-b: #f5efe3;
+  color-scheme: light;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-padding-top: env(safe-area-inset-top, 0px);
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--font-body);
+  font-size: 15px;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0 0 auto;
+  height: env(safe-area-inset-top, 0px);
+  z-index: 30;
+  background: var(--bg);
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button, input, textarea {
+  font: inherit;
+  color: inherit;
+}
+
+h1, h2, h3, p {
+  margin: 0;
+}
+
+h1, h2, h3 {
+  font-family: var(--font-display);
+  font-weight: 400;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+
+:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+.wrap {
+  max-width: 1120px;
+  margin-inline: auto;
+  padding-left: max(20px, env(safe-area-inset-left, 0px));
+  padding-right: max(20px, env(safe-area-inset-right, 0px));
+}
+
+/* Reusable content bands with the gold brand colour for feature sections and CTAs. */
+.band {
+  background: var(--gold);
+  color: #e2ded2;
+  border-top: 1px solid var(--line);
+  border-radius: 20px;
+  margin-left: 10px;
+  margin-right: 10px;
+}
+
+.band-alt {
+  background: var(--surface);
+}
+
+.band-gold {
+  background: var(--gold);
+  color: #e2ded2;
+  border: 0;
+}
+
+/* Header and navigation branding.
+   The sticky header keeps the site identity visible while preserving a clean, minimal layout.
+*/
+.site-header {
+  position: sticky;
+  top: env(safe-area-inset-top, 0px);
+  z-index: 20;
+  background: var(--bg);
+  border-bottom: 1px solid var(--line);
+}
+
+.header-row {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  min-height: 64px;
+}
+
+.logo {
+  font-size: 22px;
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  color: var(--gold-text);
+}
+
+.nav {
+  display: flex;
+  gap: 22px;
+  margin-right: auto;
+  margin-left: 24px;
+}
+
+.nav a {
+  font-size: 13px;
+  color: var(--muted);
+  padding: 6px 0;
+  border-bottom: 1px solid transparent;
+}
+
+.nav a:hover {
+  color: var(--fg);
+}
+
+.nav a[aria-current="page"] {
+  color: var(--fg);
+  border-bottom-color: var(--gold);
+}
+
+.header-actions {
+  display: flex;
+  align-items: center;
+}
+
+.menu-btn {
+  display: none;
+  background: none;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 8px 12px;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  border: 0;
+  cursor: pointer;
+  font-size: 13px;
+  font-weight: 500;
+  padding: 10px 18px;
+  border-radius: 6px;
+  transition: transform .15s ease;
+}
+
+.btn:hover {
+  transform: translateY(-1px);
+}
+
+.btn-gold {
+  background: var(--gold);
+  color: #e2ded2;
+  box-shadow: inset 0 0 0 1px rgba(29, 23, 13, 0.08);
+}
+
+.btn-dark {
+  background: var(--on-gold);
+  color: #f4f2ec;
+}
+
+.btn-lg {
+  padding: 13px 22px;
+  font-size: 14px;
+}
+
+.btn-block {
+  width: 100%;
+  justify-content: center;
+}
+
+.eyebrow {
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--gold-text);
+}
+
+.lede {
+  color: var(--muted);
+  font-size: 16px;
+  max-width: 46ch;
+}
+
+/* Image treatment for hero and event cards.
+   Rounded corners and a consistent frame keep the gallery feel polished and cohesive.
+*/
+.ph {
+  position: relative;
+  border-radius: 12px;
+  overflow: hidden;
+  background-color: var(--ph-b);
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  border: 1px solid var(--line);
+}
+
+.hero-photo {
+  background-image: url("rudeboy-in-kampala.webp");
+}
+
+.event-image {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.ph::after {
+  content: attr(data-label);
+  position: absolute;
+  left: 14px;
+  bottom: 12px;
+  right: 14px;
+  font-size: 11px;
+  letter-spacing: 0.04em;
+  color: var(--muted);
+}
+
+
+/* Page layout and section spacing.
+   Consistent vertical rhythm helps the content feel intentional and easy to follow.
+*/
+.page {
+  scroll-margin-top: 72px;
+}
+
+.page + .page {
+  border-top: 1px solid var(--line);
+}
+
+.page-head {
+  padding-block: 72px 56px;
+}
+
+.page-head h1 {
+  font-size: clamp(38px, 6vw, 64px);
+  line-height: 1.05;
+}
+
+.page-head .lede {
+  margin-top: 18px;
+}
+
+
+
+/* Home hero section.
+   This area blends a large image, branded glass panel, and layered content bands for a strong first impression.
+*/
+#home {
+  isolation: isolate;
+  background: transparent;
+  color: var(--fg);
+}
+
+/* HOME HERO WRAPPER: styles the <div class="wrap hero"> in #home */
+#home .hero {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 48px;
+  align-items: center;
+  padding-block: 100px;
+  background-image: url("light.jpg");
+  background-position: center;
+  background-size: cover;
+  background-repeat: no-repeat;
+}
+
+#home .hero > * {
+  min-width: 0;
+}
+
+#home .hero > div {
+  aspect-ratio: 4 / 3;
+}
+
+#home .hero-copy {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: clamp(24px, 4vw, 44px);
+  border: 1px solid rgba(255, 255, 255, .2);
+  border-radius: 20px;
+  background: rgba(40, 38, 34, 0.42);
+  box-shadow: 0 18px 48px rgba(0, 0, 0, .2);
+  color: #f4f2ec;
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+}
+
+#home .hero h1 {
+  font-size: clamp(38px, 6vw, 64px);
+  line-height: 1.05;
+}
+
+#home .hero .lede {
+  margin-top: 22px;
+  color: rgba(244, 242, 236, .8);
+}
+
+#home .hero .btn {
+  margin-top: 28px;
+}
+
+#home .hero > .ph {
+  aspect-ratio: 4 / 3;
+}
+
+@media (max-width: 860px) {
+  #home .hero {
+    grid-template-columns: 1fr;
+    gap: 28px;
+    padding-block: 40px 56px;
+  }
+
+  #home .hero > .ph {
+    order: -1;
+  }
+}
+
+@media (max-width: 560px) {
+  #home .hero-copy,
+  #home .hero > .ph {
+    aspect-ratio: auto;
+    min-height: 350px;
+  }
+}
+
+.section {
+  padding-block: 72px;
+}
+
+.section-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: end;
+  gap: 16px;
+  margin-bottom: 32px;
+  flex-wrap: wrap;
+}
+
+.section-head h2 {
+  font-size: clamp(26px, 3.4vw, 34px);
+}
+
+.text-link {
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.text-link:hover {
+  color: var(--fg);
+}
+
+.sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Event cards and filter controls.
+   A compact card layout keeps multiple shows readable while preserving the premium event feel.
+*/
+.events-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 28px 24px;
+}
+
+.event .ph {
+  aspect-ratio: 16 / 10;
+}
+
+.event .event-gallery {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 4px;
+}
+
+.event .event-gallery .event-image {
+  min-width: 0;
+  height: 100%;
+  object-fit: cover;
+}
+
+.event .tag {
+  margin-top: 14px;
+  display: block;
+}
+
+.event h3 {
+  font-size: 20px;
+  margin-top: 6px;
+}
+
+.event .meta {
+  color: var(--muted);
+  font-size: 12px;
+  margin-top: 8px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 10px;
+}
+
+.event .foot {
+  margin-top: 12px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  font-size: 13px;
+}
+
+.event .foot .price {
+  color: var(--muted);
+}
+
+.event .foot a:hover {
+  color: var(--gold-text);
+}
+
+.filters {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-top: 32px;
+}
+
+.chip {
+  background: var(--surface-2);
+  border: 1px solid var(--line);
+  color: var(--fg);
+  padding: 8px 16px;
+  border-radius: 6px;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.chip[aria-pressed="true"] {
+  background: var(--gold);
+  border-color: var(--gold);
+  color: #e2ded2;
+}
+
+.band .eyebrow,
+.band .meta,
+.band .foot .price,
+.band .text-link {
+  color: #e2ded2;
+}
+
+/* Split statement */
+.split {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 48px;
+  align-items: center;
+  padding-block: 88px;
+}
+
+.split > * {
+  min-width: 0;
+}
+
+.split h2 {
+  font-size: clamp(30px, 4.4vw, 48px);
+  line-height: 1.1;
+}
+
+.split h3 {
+  font-size: 18px;
+}
+
+.split p {
+  color: var(--muted);
+  margin-top: 10px;
+  max-width: 44ch;
+}
+
+.split .story-copy {
+  margin: 0;
+  font-size: 16px;
+  color: var(--fg);
+  max-width: 40ch;
+}
+
+.split .text-link {
+  display: inline-block;
+  margin-top: 16px;
+  color: var(--fg);
+}
+
+/* Gold CTA bands.
+   These sections highlight actions like signups and partner outreach with strong brand contrast.
+*/
+.cta-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 24px;
+  padding-block: 40px;
+  flex-wrap: wrap;
+}
+
+.cta-row h2 {
+  font-size: clamp(22px, 3vw, 28px);
+}
+
+.cta-row p {
+  font-size: 13px;
+  margin-top: 4px;
+  opacity: .8;
+}
+
+.signup {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.signup input {
+  background: var(--on-gold);
+  border: 1px solid transparent;
+  color: #f4f2ec;
+  padding: 11px 14px;
+  border-radius: 6px;
+  min-width: 240px;
+  font-size: 13px;
+}
+
+.signup input::placeholder {
+  color: #9b988f;
+}
+
+.form-note {
+  font-size: 12px;
+  margin-top: 8px;
+  min-height: 18px;
+}
+
+/* About section and story slider.
+   This creates a cinematic intro to the brand story while keeping the layout clean and mobile-ready.
+*/
+.story {
+  position: relative;
+  height: 500px;
+  display: flex;
+  align-items: flex-end;
+  border-bottom: 1px solid var(--line);
+  overflow: hidden;
+  background: var(--surface);
+  margin-left: 10px;
+  margin-right: 10px;
+  margin-top: 20px;
+  border-radius: 30px;
+}
+
+.story .slide {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity .6s ease;
+  background:
+  radial-gradient(110% 90% at 15% 10%, var(--sa), transparent 60%),
+  radial-gradient(80% 80% at 90% 100%, color-mix(in srgb, var(--gold) 20%, transparent), transparent 65%),
+  var(--ph-b);
+}
+
+.story .slide::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, rgba(0, 0, 0, .45), rgba(0, 0, 0, .08)),
+    linear-gradient(0deg, rgba(0, 0, 0, .3), transparent 70%);
+  pointer-events: none;
+}
+
+.story .slide-image {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+
+.story .slide.on {
+  opacity: 1;
+}
+
+.story .slide:nth-child(1) {
+  --sa: var(--ph-a);
+}
+
+.story .slide:nth-child(2) {
+  --sa: rgba(72, 52, 37, 0.9);
+}
+
+.story .slide:nth-child(3) {
+  --sa: rgba(58, 43, 58, 0.85);
+}
+
+.story-inner {
+  position: relative;
+  padding-block: 64px 28px;
+  width: 100%;
+}
+
+.story-inner h1 {
+  font-size: clamp(38px, 6vw, 64px);
+  line-height: 1.05;
+  max-width: 14ch;
+  margin-top: 14px;
+}
+
+.story-controls {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-top: 48px;
+  flex-wrap: wrap;
+}
+
+.bars {
+  display: flex;
+  gap: 5px;
+}
+
+.bars span {
+  width: 18px;
+  height: 2px;
+  background: var(--line);
+  display: block;
+}
+
+.bars span.on {
+  background: var(--gold);
+}
+
+.count {
+  font-size: 12px;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+  margin-right: auto;
+}
+
+.ctl {
+  background: rgba(11, 11, 10, 0.08);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 8px 14px;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.ctl:hover {
+  border-color: var(--gold);
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 32px;
+  padding-block: 64px;
+}
+
+.stat b {
+  display: block;
+  font-size: clamp(34px, 5vw, 48px);
+  font-weight: 400;
+  color: var(--gold-text);
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+}
+
+.stat span {
+  font-size: 12px;
+  color: var(--muted);
+}
+
+/* Partners */
+.cards3 {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 28px 24px;
+}
+
+.card h3 {
+  font-size: 18px;
+}
+
+.card p {
+  color: var(--muted);
+  font-size: 13px;
+  margin-top: 12px;
+}
+
+/* Contact section and form styling.
+   The form is intentionally understated so the gold accents and content remain the visual focus.
+*/
+.contact {
+  display: grid;
+  grid-template-columns: 1fr 1.25fr;
+  gap: 56px;
+  padding-block: 56px 88px;
+  align-items: start;
+}
+
+#contact > .band {
+  background-color: var(--gold);
+  color: #e2ded2;
+}
+
+.contact > * {
+  min-width: 0;
+}
+
+.addr-list {
+  border-top: 1px solid var(--line);
+}
+
+.addr {
+  display: grid;
+  gap: 6px;
+  padding-block: 22px;
+  border-bottom: 1px solid var(--line);
+}
+
+.addr .label {
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #e2ded2;
+}
+
+.addr .row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.addr .mail {
+  font-size: 18px;
+  overflow-wrap: anywhere;
+  user-select: all;
+}
+
+.addr .copy,
+.addr .mail {
+  background: none;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 4px 10px;
+  font-size: 11px;
+  color:#e2ded2;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.addr .mail {
+  font-size: 18px;
+  border: none;
+  border-radius: 0;
+  padding: 0;
+  color: inherit;
+  cursor: pointer;
+}
+
+.addr .copy:hover {
+  color: var(--fg);
+  border-color: var(--gold);
+}
+
+.addr-note {
+  margin-top: 20px;
+  font-size: 12px;
+  color: #e2ded2;
+}
+
+.panel {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 32px;
+}
+
+.contact .panel {
+  background: var(--surface-2);
+}
+
+.panel h2 {
+  font-size: 24px;
+  margin-bottom: 24px;
+}
+
+.field {
+  display: grid;
+  gap: 6px;
+  margin-bottom: 18px;
+}
+
+.field label {
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.field input, .field textarea, .field select {
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 11px 14px;
+  font-size: 13px;
+  width: 100%;
+}
+
+.field input::placeholder, .field textarea::placeholder {
+  color: var(--muted);
+}
+
+.field input:focus, .field textarea:focus, .field select:focus {
+  outline: none;
+  border-color: var(--gold);
+}
+
+.field textarea {
+  min-height: 132px;
+  resize: vertical;
+}
+
+.small {
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.small a {
+  color: var(--gold-text);
+}
+
+.small-gap {
+  margin-top: 14px;
+}
+
+.contact-submit {
+  margin-top: 18px;
+}
+
+.msg {
+  font-size: 12px;
+  margin-top: 12px;
+  min-height: 18px;
+  color: var(--gold-text);
+}
+
+.admin-wrap {
+  max-width: 760px;
+  padding-block: 48px;
+}
+
+.admin-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+}
+
+.admin-top-actions {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.admin-wrap h1 {
+  font-size: clamp(36px, 5vw, 52px);
+  margin-top: 24px;
+}
+
+.admin-wrap .lede,
+.admin-wrap > .small {
+  margin-top: 10px;
+}
+
+.admin-panel {
+  margin-top: 28px;
+}
+
+.wizard-header {
+  display: grid;
+  gap: 10px;
+  margin-bottom: 28px;
+}
+
+.wizard-count {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.wizard-progress {
+  height: 4px;
+  overflow: hidden;
+  border-radius: 4px;
+  background: var(--line);
+}
+
+.wizard-progress-fill {
+  display: block;
+  width: 25%;
+  height: 100%;
+  background: var(--gold);
+  transition: width .2s ease;
+}
+
+.wizard-step[hidden] {
+  display: none;
+}
+
+.wizard-step h2 {
+  font-size: 24px;
+  margin-bottom: 24px;
+}
+
+.wizard-actions {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 28px;
+}
+
+.wizard-actions [hidden] {
+  display: none;
+}
+
+/* Footer and legal links.
+   The footer keeps navigation lightweight while reinforcing the brand's understated finish.
+*/
+.site-footer {
+  border-top: 1px solid var(--line);
+}
+
+.foot-grid {
+  display: flex;
+  justify-content: space-between;
+  gap: 32px;
+  padding-block: 56px 28px;
+  flex-wrap: wrap;
+  align-items: flex-start;
+}
+
+.foot-cols {
+  display: flex;
+  gap: 56px;
+  flex-wrap: wrap;
+}
+
+.foot-col {
+  display: grid;
+  gap: 8px;
+  align-content: start;
+  font-size: 12px;
+}
+
+.foot-col h4 {
+  margin: 0 0 4px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.foot-col a {
+  color: var(--muted);
+}
+
+.foot-col a:hover {
+  color: var(--fg);
+}
+
+.legal {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  padding-block: 18px 32px;
+  font-size: 11px;
+  color: var(--muted);
+  flex-wrap: wrap;
+}
+
+.legal nav {
+  display: flex;
+  gap: 24px;
+}
+
+@media (max-width: 860px) {
+  .menu-btn {
+    display: inline-block;
+    margin-left: auto;
+  }
+
+  .header-row {
+    flex-wrap: wrap;
+    padding-block: 10px;
+    gap: 12px;
+  }
+
+  .nav {
+    display: none;
+    order: 3;
+    width: 100%;
+    margin: 0;
+    flex-direction: column;
+    gap: 4px;
+    padding-bottom: 10px;
+  }
+
+  .nav.open {
+    display: flex;
+  }
+
+  .nav a {
+    padding: 10px 0;
+  }
+
+  .header-actions {
+    display: none;
+  }
+
+  .split, .contact {
+    grid-template-columns: 1fr;
+    gap: 36px;
+  }
+
+  .events-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .cards3 {
+    grid-template-columns: 1fr;
+  }
+
+  .page-head {
+    padding-block: 48px 36px;
+  }
+
+  .section, .split {
+    padding-block: 56px;
+  }
+}
+
+@media (max-width: 560px) {
+  .events-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .stats {
+    grid-template-columns: 1fr;
+    gap: 24px;
+    padding-block: 48px;
+  }
+
+  .panel {
+    padding: 22px;
+  }
+
+  .signup input {
+    min-width: 0;
+    flex: 1 1 100%;
+  }
+
+  .story {
+    min-height: 460px;
+  }
+
+  .story-inner {
+    padding-block: 40px 24px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+    animation: none !important;
+  }
+
+  .btn:hover {
+    transform: none;
+  }
+}
